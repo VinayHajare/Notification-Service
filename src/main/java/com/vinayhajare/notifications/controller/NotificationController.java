@@ -26,14 +26,9 @@ public class NotificationController {
     private NotificationService notificationService;
 
     @PostMapping("/notify")
-    public ResponseEntity<Notification> createNotification(@Valid @RequestBody EventDto event) {
-        try {
-            Notification notif = notificationService.create(event);
-            return ResponseEntity.status(201).body(notif);
-        } catch (Exception e) {
-            // Basic retry or log; enhance later
-            return ResponseEntity.badRequest().build();
-        }
+    public ResponseEntity<Void> createNotification(@Valid @RequestBody EventDto event) {
+    	notificationService.enqueue(event);
+    	return ResponseEntity.accepted().build(); // 202 Accepted
     }
 
     @GetMapping("/{receiverId}")

@@ -1,5 +1,7 @@
 package com.vinayhajare.notifications.dto;
 
+import java.util.Objects;
+
 import jakarta.validation.constraints.NotBlank;
 
 public class EventDto {
@@ -9,6 +11,7 @@ public class EventDto {
 	@NotBlank
 	private String receiver;
 	private String object;
+	private String idempotencyKey;
 	
 	public EventDto() {}
 
@@ -42,5 +45,17 @@ public class EventDto {
 
 	public void setObject(String object) {
 		this.object = object;
+	}
+	
+	public String getIdempotencyKey() {
+		if(idempotencyKey == null) {
+			// Auto-generate: Hash of key fields
+			idempotencyKey = Integer.toHexString(Objects.hash(actor, eventType, object));
+		}
+		return idempotencyKey;
+	}
+	
+	public void setIdempotencyKey(String idempotencyKey) {
+		this.idempotencyKey = idempotencyKey;
 	}
 }
