@@ -51,3 +51,13 @@ logging:
   level:
     com.vinayhajare.notifications: DEBUG
     org.springframework.web: INFO
+
+jwt:
+  secret: Q%eg[Md+L7u8#B&Fb=R$q!%;AuO>-#>a))Tm1H{0Jc[
+
+firebase:
+  credentials-path: /path/to/firebase-adminsdk.json  # Download from Firebase console
+aws:
+  access-key: your-aws-key
+  secret-key: your-aws-secret
+  region: us-east-1
